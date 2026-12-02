@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-02",
+  "login": "HELIX-AISTUDIO",
+  "name": "HELIX AI STUDIO",
+  "bio": "AI 短剧与动画创作者 · 全栈开发者",
+  "repositories": {
+    "caliber": {
+      "stars": 0,
+      "languages": [
+        "HTML",
+        "Python",
+        "JavaScript",
+        "CSS"
+      ]
+    },
+    "helix-ai-nav": {
+      "stars": 0,
+      "languages": [
+        "HTML",
+        "Python",
+        "Batchfile"
+      ]
+    },
+    "HELIX-AISTUDIO": {
+      "stars": 0,
+      "languages": []
+    },
+    "media-capture-extension": {
+      "stars": 0,
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python"
+      ]
+    },
+    "prompt": {
+      "stars": 0,
+      "languages": []
+    }
+  },
+  "modules": [
+    {
+      "repo": "caliber",
+      "name": "CALIBER",
+      "tag": "COST BENCHMARK",
+      "description": [
+        "把不同平台的报价，换算成",
+        "同一条 Seedance 视频的成本。"
+      ],
+      "stack": "HTML / PYTHON",
+      "encoder": "COST",
+      "button": {
+        "label": "CALIBER LIVE",
+        "kind": "site",
+        "url": "https://seedance-cost-benchmark.pages.dev/"
+      }
+    },
+    {
+      "repo": "media-capture-extension",
+      "name": "Media Catch",
+      "tag": "EDGE EXTENSION",
+      "description": [
+        "在 Edge 里筛选、预览网页媒体，",
+        "识别 HLS 与 DASH 流。"
+      ],
+      "stack": "JAVASCRIPT / MANIFEST V3",
+      "encoder": "CAPTURE",
+      "button": {
+        "label": "MEDIA CATCH v0.3.4",
+        "kind": "release",
+        "url": "https://github.com/HELIX-AISTUDIO/media-capture-extension/releases/tag/v0.3.4"
+      }
+    },
+    {
+      "repo": "helix-ai-nav",
+      "name": "HELIX-AI 渠道站",
+      "tag": "SERVICE DIRECTORY",
+      "description": [
+        "工作室的 AI 服务店铺入口，",
+        "附在售商品与 AI 资讯。"
+      ],
+      "stack": "HTML / PYTHON / GITHUB PAGES",
+      "encoder": "ROUTE",
+      "button": {
+        "label": "HELIX-AI NAV",
+        "kind": "site",
+        "url": "https://helix-aistudio.github.io/helix-ai-nav/"
+      }
+    },
+    {
+      "repo": "HELIX-AISTUDIO",
+      "name": "Profile Synth",
+      "tag": "PROFILE GENERATOR",
+      "description": [
+        "用 Python 生成这套合成器面板，",
+        "随 GitHub 明暗模式切换。"
+      ],
+      "stack": "PYTHON / SVG",
+      "encoder": "RENDER",
+      "button": {
+        "label": "ALL REPOS",
+        "kind": "index",
+        "url": "https://github.com/HELIX-AISTUDIO?tab=repositories"
+      }
+    }
+  ],
+  "activity": {
+    "start": "2026-09-07",
+    "last_day": "2026-11-29",
+    "weeks": {
+      "caliber": [
+        0,
+        0,
+        93,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        11,
+        14
+      ],
+      "helix-ai-nav": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        13,
+        10,
+        9,
+        9,
+        8,
+        12
+      ],
+      "media-capture-extension": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
