@@ -19,12 +19,17 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/HELIX-AISTUDIO/helix-ai-nav"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-light.svg"><img src="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-light.svg" alt="HELIX-AI 渠道站 · 工作室的 AI 服务店铺入口，附在售商品与 AI 资讯。" width="49%"></picture></a>&nbsp;&nbsp;
-<a href="https://github.com/HELIX-AISTUDIO/HELIX-AISTUDIO"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-aistudio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-aistudio-light.svg"><img src="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-aistudio-light.svg" alt="Profile Synth · 用 Python 生成这套合成器面板，随 GitHub 明暗模式切换。" width="49%"></picture></a>
+<a href="https://github.com/HELIX-AISTUDIO/helix-ai-nav"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-light.svg"><img src="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/card-helix-ai-nav-light.svg" alt="HELIX-AI 渠道站 · 工作室的 AI 服务店铺入口，附在售商品与 AI 资讯。" width="49%"></picture></a>
 </p>
+
+<sub>在线作品　<a href="https://seedance-cost-benchmark.pages.dev/">CALIBER</a> · <a href="https://helix-aistudio.github.io/helix-ai-nav/">HELIX-AI 渠道站</a></sub>
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/sec-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/sec-activity-light.svg"><img src="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/sec-activity-light.svg" alt="项目提交活动" width="846"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/snake-light.svg"><img src="https://raw.githubusercontent.com/HELIX-AISTUDIO/HELIX-AISTUDIO/main/assets/snake-light.svg" alt="HELIX-AISTUDIO 的 GitHub 贡献日历贪吃蛇，每日更新" width="846"></picture>
 </p>
 
 <p align="center">

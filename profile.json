@@ -87,24 +87,16 @@
         "kind": "site",
         "url": "https://helix-aistudio.github.io/helix-ai-nav/"
       }
-    },
-    {
-      "repo": "HELIX-AISTUDIO",
-      "name": "Profile Synth",
-      "tag": "PROFILE GENERATOR",
-      "description": [
-        "用 Python 生成这套合成器面板，",
-        "随 GitHub 明暗模式切换。"
-      ],
-      "stack": "PYTHON / SVG",
-      "encoder": "RENDER",
-      "button": {
-        "label": "ALL REPOS",
-        "kind": "index",
-        "url": "https://github.com/HELIX-AISTUDIO?tab=repositories"
-      }
     }
   ],
+  "repository_index": {
+    "encoder": "INDEX",
+    "button": {
+      "label": "ALL REPOS",
+      "kind": "index",
+      "url": "https://github.com/HELIX-AISTUDIO?tab=repositories"
+    }
+  },
   "activity": {
     "start": "2026-09-07",
     "last_day": "2026-11-29",

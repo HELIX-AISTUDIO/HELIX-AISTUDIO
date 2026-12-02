@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the profile README and paired instrument panels from profile.json."""
+"""Rebuild the profile README and its static instrument panels from profile.json."""
 
 from __future__ import annotations
 
@@ -238,6 +238,10 @@ def metrics(data: dict) -> list[tuple[str, int, str]]:
     ]
 
 
+def panel_channels(data: dict) -> list[dict]:
+    return [*data["modules"], data["repository_index"]]
+
+
 def metrics_text(kpis: list[tuple[str, int, str]]) -> str:
     repos, stars, sites, languages = (value for _, value, _ in kpis)
     return f"{repos} 个公开仓库，合计 {stars} 个 Star，{sites} 个在线站点，{languages} 种仓库语言"
@@ -302,10 +306,10 @@ def build_hero(mode: str, p: dict[str, str], data: dict) -> str:
     wave_primary = build_wave_path(osc_x + 4, osc_y + 57, 264.0, 66.0, 19.0, 0.0)
     wave_secondary = build_wave_path(osc_x + 4, osc_y + 57, 264.0, 66.0, 12.0, 1.8)
 
-    # The four encoders use the same channel order as the keys and project cards.
+    # The encoders match the three project keys and the repository index.
     knobs_svg = "".join(
         rotary_knob(574 + i * 68, 224, 18, p[COLORS[i]], ENCODER_ANGLES[i], m["encoder"], p, mode, pointer_dark=True)
-        for i, m in enumerate(data["modules"])
+        for i, m in enumerate(panel_channels(data))
     )
     release = next(m for m in data["modules"] if m["button"]["kind"] == "release")
     release_tag = release["button"]["url"].rsplit("/", 1)[-1]
@@ -567,13 +571,18 @@ def readme(data: dict) -> str:
     parts = [row([picture("hero", overview, "846")])]
     buttons = []
     cards = []
-    for index, module in enumerate(data["modules"], start=1):
-        btn = module["button"]
+    for index, channel in enumerate(panel_channels(data), start=1):
+        btn = channel["button"]
         buttons.append(link(btn["url"], picture(f"btn-{index:02}", btn["label"], "200")))
+    for module in data["modules"]:
         text = f'{module["name"]} · {"".join(module["description"])}'
         cards.append(link(f'{base}/{module["repo"]}', picture(f'card-{module["repo"].lower()}', text, "49%")))
-    parts.extend([row(buttons), row([picture("sec-work", "精选项目", "846")]), row(cards[:2]), row(cards[2:])])
+    parts.extend([row(buttons), row([picture("sec-work", "精选项目", "846")])])
+    parts.extend(row(cards[i:i + 2]) for i in range(0, len(cards), 2))
+    sites = [link(m["button"]["url"], html_escape(m["name"])) for m in data["modules"] if m["button"]["kind"] == "site"]
+    parts.append("<sub>在线作品　" + " · ".join(sites) + "</sub>")
     parts.append(row([picture("sec-activity", "项目提交活动", "846")]))
+    parts.append(row([picture("snake", f"{login} 的 GitHub 贡献日历贪吃蛇，每日更新", "846")]))
     activity = data["activity"]
     series = "，".join(f'{m["name"]} {sum(activity["weeks"][m["repo"]])} 次' for m in data["modules"] if m["repo"] in activity["weeks"])
     parts.append(row([picture("activity", f'{activity["start"]} 至 {activity["last_day"]} 的默认分支提交。{series}。', "846")]))
@@ -595,15 +604,16 @@ def main() -> None:
     for mode, palette in PALETTES.items():
         images = {
             "hero": build_hero(mode, palette, data),
-            "sec-work": build_section("PATCH 01", "SELECTED MODULES", "04 PROJECT CHANNELS", palette, mode),
-            "sec-activity": build_section("PATCH 02", "SIGNAL ACTIVITY", "12 WEEKS / COMMIT SEQUENCER", palette, mode),
+            "sec-work": build_section("PATCH 01", "SELECTED MODULES", f'{len(data["modules"]):02} PROJECT CHANNELS', palette, mode),
+            "sec-activity": build_section("PATCH 02", "SIGNAL ACTIVITY", f'CH-OUT // @{data["login"]}', palette, mode),
             "activity": build_activity(mode, palette, data),
         }
-        for index, module in enumerate(data["modules"]):
+        for index, channel in enumerate(panel_channels(data)):
             number = index + 1
-            images[f"btn-{number:02}"] = build_button(f"CH.{number}", module["button"]["label"], COLORS[index], index == 0, palette, mode)
+            images[f"btn-{number:02}"] = build_button(f"CH.{number}", channel["button"]["label"], COLORS[index], index == 0, palette, mode)
+        for index, module in enumerate(data["modules"]):
             images[f'card-{module["repo"].lower()}'] = build_card(
-                index, module["name"], f"{number:02}", module["tag"], *module["description"],
+                index, module["name"], f"{index + 1:02}", module["tag"], *module["description"],
                 module["stack"], module["encoder"], ENCODER_ANGLES[index], palette, mode,
             )
         for stem, drawing in images.items():

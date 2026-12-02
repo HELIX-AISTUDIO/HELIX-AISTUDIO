@@ -1,0 +1,44 @@
+name: Refresh contribution snake
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/snake.yml'
+      - 'frame_snake.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - name: Solve the owner's contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: ${{ runner.temp }}/contributions.svg?palette=github-light
+
+      - name: Render and validate both instrument panels
+        run: python3 frame_snake.py "$RUNNER_TEMP/contributions.svg" "$GITHUB_REPOSITORY_OWNER"
+
+      - name: Publish changed panels
+        run: |
+          git add -- assets/snake-light.svg assets/snake-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh contribution snake"
+          git pull --rebase origin main
+          git push origin HEAD:main
